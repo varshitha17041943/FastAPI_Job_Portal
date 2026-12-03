@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Post a New Job</h2>
+    <form method="post" action="/add_job">
+        <div class="form-group">
+            <label>Job Title</label>
+            <input type="text" name="job_title" placeholder="e.g., Python Backend Developer" required>
+        </div>
+        <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" name="company_name" placeholder="e.g., TechCorp India" required>
+        </div>
+        <div class="form-group">
+            <label>Job Description</label>
+            <textarea name="description" placeholder="Describe roles and responsibilities..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Required Skills (comma separated)</label>
+            <input type="text" name="required_skills" placeholder="Python, FastAPI, SQL, HTML, CSS" required>
+        </div>
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="e.g., Hyderabad / Remote" required>
+        </div>
+        <div class="form-group">
+            <label>Salary Package</label>
+            <input type="text" name="salary" placeholder="e.g., 6 LPA" required>
+        </div>
+        <div class="form-group">
+            <label>Job Type</label>
+            <select name="job_type" required>
+                <option value="Full-time">Full-time</option>
+                <option value="Intern">Intern</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Posted Date</label>
+            <input type="date" name="posted_date" value="{{ today }}" required>
+        </div>
+        <div class="form-group">
+            <label>Application Last Date</label>
+            <input type="date" name="application_last_date" required>
+        </div>
+        <div class="form-group">
+            <label>Hiring Status</label>
+            <select name="status">
+                <option value="1">Open / Active</option>
+                <option value="0">Closed</option>
+            </select>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Publish Job</button>
+    </form>
+</div>
+{% endblock %}

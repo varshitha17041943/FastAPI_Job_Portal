@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Available Job Openings</h1>
+
+<form method="get" action="/" class="filter-bar">
+    <input type="text" name="search" placeholder="Search by Job ID, Title, Company, Location, or Skill..." value="{{ search }}">
+    <select name="sort_by">
+        <option value="">Sort By: Latest</option>
+        <option value="company" {% if sort_by == 'company' %}selected{% endif %}>Company Name (A-Z)</option>
+        <option value="title" {% if sort_by == 'title' %}selected{% endif %}>Job Title (A-Z)</option>
+        <option value="location" {% if sort_by == 'location' %}selected{% endif %}>Location (A-Z)</option>
+        <option value="salary" {% if sort_by == 'salary' %}selected{% endif %}>Salary (High-Low)</option>
+    </select>
+    <button type="submit" class="btn">Filter & Sort</button>
+    {% if search or sort_by %}
+        <a href="/" class="btn btn-secondary">Reset</a>
+    {% endif %}
+</form>
+
+{% if jobs %}
+<div class="jobs-grid">
+    {% for job in jobs %}
+    <div class="job-card">
+        <div>
+            <div class="job-header">
+                <div class="job-title">{{ job.job_title }}</div>
+                {% if job.status == '1' or job.status == 'True' %}
+                    <span class="badge badge-active">Open</span>
+                {% else %}
+                    <span class="badge badge-closed">Closed</span>
+                {% endif %}
+            </div>
+            <div class="company-name">{{ job.company_name }} (ID: #{{ job.job_id }})</div>
+            <div class="job-meta">
+                <p><strong>Location:</strong> {{ job.location }} | <strong>Type:</strong> {{ job.job_type }}</p>
+                <p><strong>Salary:</strong> {{ job.salary }}</p>
+                <p><strong>Posted:</strong> {{ job.posted_date }} | <strong>Deadline:</strong> {{ job.application_last_date }}</p>
+                <p style="margin-top: 0.5rem;">{{ job.description }}</p>
+            </div>
+            <div class="skills-tag">
+                <strong>Skills:</strong> {{ job.required_skills }}
+            </div>
+        </div>
+        <a href="/apply/{{ job.job_id }}" class="btn">Apply Now</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p>No jobs found matching your search criteria.</p>
+{% endif %}
+{% endblock %}

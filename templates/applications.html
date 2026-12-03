@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Recruiter Panel — Submitted Applications</h1>
+
+{% if applications %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>App ID</th>
+                <th>Job Role</th>
+                <th>Candidate</th>
+                <th>Applied Date</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in applications %}
+            <tr>
+                <td>#{{ item.app.application_id }}</td>
+                <td><strong>{{ item.job_title }}</strong><br><small>{{ item.company_name }}</small></td>
+                <td>{{ item.candidate_name }} (ID: {{ item.app.candidate_id }})</td>
+                <td>{{ item.app.application_date }}</td>
+                <td>
+                    {% if item.app.resume.startswith('cand_') %}
+                        <a href="/uploads/{{ item.app.resume }}" target="_blank" class="btn btn-sm btn-secondary">View File</a>
+                    {% else %}
+                        {{ item.app.resume }}
+                    {% endif %}
+                </td>
+                <td><span class="badge badge-status">{{ item.app.application_status }}</span></td>
+                <td>
+                    <form method="post" action="/update_status" class="inline-form">
+                        <input type="hidden" name="application_id" value="{{ item.app.application_id }}">
+                        <select name="application_status">
+                            <option value="Applied" {% if item.app.application_status == 'Applied' %}selected{% endif %}>Applied</option>
+                            <option value="Shortlisted" {% if item.app.application_status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                            <option value="Selected" {% if item.app.application_status == 'Selected' %}selected{% endif %}>Selected</option>
+                            <option value="Rejected" {% if item.app.application_status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p>No applications submitted yet.</p>
+{% endif %}
+{% endblock %}

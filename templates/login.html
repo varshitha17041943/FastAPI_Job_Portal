@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not candidate %}
+<div class="form-card">
+    <h2>Candidate Login</h2>
+    <p style="margin-bottom: 1rem; color: #475569;">Sign in to view your profile and track your job applications.</p>
+    {% if error %}
+        <div class="alert" style="background: #fee2e2; color: #991b1b; border-color: #fca5a5;">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/login">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Varshitha@gmail.com" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Login</button>
+    </form>
+</div>
+{% else %}
+<div class="job-card" style="margin-bottom: 2rem;">
+    <h2>Welcome, {{ candidate.name }} (ID: #{{ candidate.candidate_id }})</h2>
+    <p><strong>Email:</strong> {{ candidate.email }} | <strong>Phone:</strong> {{ candidate.phone }}</p>
+    <p><strong>Qualification:</strong> {{ candidate.qualification }} | <strong>Experience:</strong> {{ candidate.experience }}</p>
+    <p><strong>Skills:</strong> {{ candidate.skills }}</p>
+    <p style="margin-top: 0.5rem;"><strong>Summary:</strong> {{ candidate.resume_information }}</p>
+</div>
+
+<h2>My Applications</h2>
+{% if applications %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>App ID</th>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in applications %}
+            <tr>
+                <td>#{{ item.app.application_id }}</td>
+                <td>{{ item.job_title }}</td>
+                <td>{{ item.company_name }}</td>
+                <td>{{ item.app.application_date }}</td>
+                <td><span class="badge badge-status">{{ item.app.application_status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p>You haven't applied to any jobs yet. <a href="/">Browse jobs now</a>.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

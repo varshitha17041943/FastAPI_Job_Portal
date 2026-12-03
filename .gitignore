@@ -1,4 +1,5 @@
-job_portal.db
+job_env/
+uploads/*
+!uploads/.gitkeep
 __pycache__/
 *.pyc
-./python_clone

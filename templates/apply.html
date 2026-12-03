@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Apply for {{ job.job_title }}</h2>
+    <p style="margin-bottom: 1rem; color: #475569;"><strong>Company:</strong> {{ job.company_name }} | <strong>Location:</strong> {{ job.location }}</p>
+
+    {% if error %}
+        <div class="alert" style="background: #fee2e2; color: #991b1b; border-color: #fca5a5;">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/apply/{{ job.job_id }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Registered Email</label>
+            <input type="email" name="email" placeholder="Enter your registered email" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <small style="color: #64748b;">Not registered yet? <a href="/register">Create an account first</a>.</small>
+        </div>
+        <div class="form-group">
+            <label>Upload Resume (PDF / DOC / DOCX)</label>
+            <input type="file" name="resume_file" accept=".pdf,.doc,.docx" required>
+        </div>
+        <div class="form-group">
+            <label>Cover Letter</label>
+            <textarea name="cover_letter" placeholder="Why are you a good fit for this role?" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
+    </form>
+</div>
+{% endblock %}
