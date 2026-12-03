@@ -1,114 +1,58 @@
-# Job Portal Backend API
+# CareerConnect — Full-Stack Job Portal
 
-A RESTful job portal backend built with **Python**, **FastAPI**, **SQLAlchemy ORM**, **SQLite**, and **Pydantic**. The API supports job postings, candidate registration, job application tracking, multi-criteria filtering, and multi-field sorting with structured validation and error handling.
-
----
+A full-stack web application built with **Python, FastAPI, SQLAlchemy ORM, SQLite, Jinja2, HTML, and CSS** that enables recruiters to post jobs and review applications while allowing candidates to register, search roles, upload resumes, and track application statuses.
 
 ## Features
 
-- **Job Management:** Create, retrieve, update, and delete job postings with structured Pydantic request/response schemas.
-- **Candidate Registration:** Register and manage candidate profiles with field-level input validation.
-- **Application Tracking:** Submit job applications linking candidates to specific job openings and track application statuses (`Applied`, `Shortlisted`, `Interviewing`, `Rejected`, `Hired`).
-- **Multi-Criteria Search & Filtering:** Filter job listings dynamically by role/title, location, job type, experience level, and salary range.
-- **Multi-Field Sorting:** Sort job results dynamically across multiple fields (e.g., posted date, salary, job title) in ascending or descending order.
-- **Relational ORM Architecture:** Uses SQLAlchemy ORM with SQLite for clean database modeling and session lifecycle management.
-- **Interactive API Docs:** Built-in Swagger UI (`/docs`) and ReDoc (`/redoc`) endpoints for testing all endpoints directly in the browser.
-
----
+- **Browse, Search & Sort Jobs:** Filter open positions by Job ID, Title, Company, Location, Job Type, or Required Skills, and sort listings by company, title, location, or salary.
+- **Post New Jobs:** Recruiter form to publish job openings with required skills, salary details, deadlines, and hiring status.
+- **Candidate Registration & Login:** Secure candidate account creation and profile dashboard displaying personal qualifications, skills, and submitted application history.
+- **Authenticated Job Applications & Resume Upload:** Candidates apply using their registered credentials and upload PDF/DOC/DOCX resumes directly to the server.
+- **Recruiter Application Panel:** View all submitted applications, open/download uploaded candidate resumes, and update application statuses (`Applied`, `Shortlisted`, `Selected`, `Rejected`).
 
 ## Tech Stack
 
-- **Backend Framework:** Python, FastAPI
-- **Validation & Serialization:** Pydantic
-- **Database & ORM:** SQLite, SQLAlchemy ORM
-- **Server:** Uvicorn
-
----
+- **Backend:** Python, FastAPI
+- **Database & ORM:** SQLite, SQLAlchemy
+- **Frontend:** Jinja2 Templates, HTML5, CSS3
 
 ## Project Structure
 
-```text
-job-portal-fastapi/
-├── database.py               # SQLite engine, SessionLocal, and Base configuration
-├── models.py                 # SQLAlchemy ORM models (Job, Candidate, Application)
-├── schemas.py                # Pydantic request and response validation models
-├── main.py                   # FastAPI routes, search/sort logic, and exception handling
-└── job_portal.db             # Local SQLite database file (auto-generated on startup)
-```
-
----
-
-## Core API Endpoints
-
-### Jobs
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/jobs` | Create a new job posting |
-| `GET` | `/jobs` | Retrieve all jobs with optional multi-criteria filtering and multi-field sorting |
-| `GET` | `/jobs/{job_id}` | Retrieve details of a specific job by ID |
-| `PUT` | `/jobs/{job_id}` | Update an existing job posting |
-| `DELETE` | `/jobs/{job_id}` | Delete a job posting by ID |
-
-### Candidates
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/candidates` | Register a new candidate profile |
-| `GET` | `/candidates` | Retrieve all registered candidates |
-| `GET` | `/candidates/{candidate_id}` | Retrieve a candidate profile by ID |
-
-### Applications
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/applications` | Submit a job application for a candidate |
-| `GET` | `/applications` | View submitted applications (filterable by job or candidate) |
-| `PATCH` | `/applications/{application_id}/status` | Update the status of a candidate's application |
-
----
-
-## Database Schema
-
-- **`jobs`:** `job_id` (PK), `title`, `company`, `location`, `job_type`, `experience_required`, `salary`, `created_at`
-- **`candidates`:** `candidate_id` (PK), `name`, `email` (Unique), `skills`, `experience_years`, `resume_url`
-- **`applications`:** `application_id` (PK), `job_id` (FK → `jobs.job_id`), `candidate_id` (FK → `candidates.candidate_id`), `status`, `applied_at`
-
----
+- `database.py` — SQLite engine and SQLAlchemy session configuration
+- `model.py` — Database models (`Jobs`, `Candidates`, `Applications`)
+- `main.py` — FastAPI routes, form handlers, and file upload logic
+- `requirements.txt` — Project dependencies
+- `job_portal.db` — SQLite database
+- `uploads/` — Directory storing uploaded candidate resumes
+- `static/style.css` — Responsive stylesheet
+- `templates/` — Jinja2 HTML templates (`base.html`, `index.html`, `post_job.html`, `register.html`, `login.html`, `apply.html`, `applications.html`)
 
 ## Setup & Installation
 
-### 1. Clone the Repository
-```bash
-git clone [https://github.com/varshitha17041943/](https://github.com/varshitha17041943/)<your-job-portal-repo-name>.git
-cd <your-job-portal-repo-name>
-```
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/varshitha17041943/fastapi_job_portal.git](https://github.com/varshitha17041943/fastapi_job_portal.git)
+   cd fastapi_job_portal
+   ```
 
-### 2. Create & Activate a Virtual Environment
-```bash
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
-```
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv job_env
+   # On Windows:
+   job_env\Scripts\activate
+   # On macOS/Linux:
+   source job_env/bin/activate
+   ```
 
-### 3. Install Dependencies
-```bash
-pip install fastapi uvicorn sqlalchemy pydantic
-```
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 4. Run the Application
-```bash
-uvicorn main:app --reload
-```
-*(SQLite automatically creates the local `.db` file on startup—no external database server setup required.)*
+4. **Run the application:**
+   ```bash
+   uvicorn main:app --reload
+   ```
 
-Open your browser and navigate to:
-- **Interactive Swagger UI:** `http://127.0.0.1:8000/docs`
-- **ReDoc Documentation:** `http://127.0.0.1:8000/redoc`
-
----
-
-## Author
-
-**Varshitha Reddy**  
-- GitHub: [@varshitha17041943](https://github.com/varshitha17041943)  
-- LinkedIn: https://www.linkedin.com/in/varshithareddy1704/
+5. **Open in browser:**
+   Navigate to `http://127.0.0.1:8000`
